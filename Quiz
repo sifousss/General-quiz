@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي اليوم</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            margin-top: 50px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 تحدي اليوم</h1>
+        <div id="quiz">
+            <p id="question">اضغط على "ابدأ" لبدء التحدي!</p>
+            <div id="answers"></div>
+            <button onclick="startQuiz()">ابدأ</button>
+        </div>
+    </div><script>
+    const questions = [
+        {
+            q: "ما هي عاصمة فرنسا؟",
+            options: ["مدريد", "باريس", "روما"],
+            answer: 1
+        },
+        {
+            q: "كم عدد الكواكب في المجموعة الشمسية؟",
+            options: ["7", "8", "9"],
+            answer: 1
+        },
+        {
+            q: "من هو مخترع الهاتف؟",
+            options: ["غراهام بيل", "توماس إديسون", "نيكولا تسلا"],
+            answer: 0
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function startQuiz() {
+        currentQuestion = 0;
+        score = 0;
+        showQuestion();
+    }
+
+    function showQuestion() {
+        let q = questions[currentQuestion];
+        document.getElementById("question").innerText = q.q;
+        let answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        q.options.forEach((opt, index) => {
+            let btn = document.createElement("button");
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index);
+            answersDiv.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected) {
+        if (selected === questions[currentQuestion].answer) {
+            score++;
+            alert("إجابة صحيحة ✅");
+        } else {
+            alert("إجابة خاطئة ❌");
+        }
+
+        currentQuestion++;
+        if (currentQuestion < questions.length) {
+            showQuestion();
+        } else {
+            document.getElementById("quiz").innerHTML = `<h2>انتهى التحدي!</h2><p>نتيجتك: ${score} من ${questions.length}</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>
